@@ -10,7 +10,7 @@
 <!-- Depois do deploy: troque SEU-DOMINIO pelo endereço final (ex.: clinicadelpenho.vercel.app).
      O WhatsApp e o Instagram só mostram a foto de prévia do link com URL absoluta. -->
 <meta property="og:url" content="https://SEU-DOMINIO/">
-<meta property="og:image" content="https://SEU-DOMINIO/img/equipe-hero.jpg">
+<meta property="og:image" content="https://SEU-DOMINIO/equipe-hero.jpg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
@@ -170,6 +170,22 @@
   @media(max-width:900px){.team-top{grid-template-columns:1fr;gap:30px}}
   @media(max-width:560px){.team-grid{grid-template-columns:1fr 1fr}}
 
+  /* Estrutura (galeria) */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:14px}
+  .gallery figure{position:relative;margin:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--slate-soft)}
+  .gallery figure.big{grid-column:span 2;grid-row:span 2}
+  .gallery figure.tall{grid-row:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;color:#fff;font-weight:600;font-size:.92rem;background:linear-gradient(transparent,rgba(10,25,45,.78))}
+  .gallery figcaption small{display:block;font-weight:500;font-size:.8rem;opacity:.85}
+  @media(max-width:820px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:10px}}
+  .lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;margin:auto;overflow:visible}
+  .lightbox::backdrop{background:rgba(8,20,36,.88)}
+  .lightbox img{max-height:84vh;width:auto;max-width:100%;border-radius:14px;margin:0 auto}
+  .lightbox p{color:#fff;text-align:center;margin-top:12px;font-weight:600}
+  .lightbox button{position:fixed;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer}
+
   /* Passos */
   .steps-sec{background:var(--slate-soft)}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
@@ -189,7 +205,12 @@
   .contact-list a,.contact-list p{font-weight:600;color:var(--navy)}
   .map{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);min-height:380px;background:var(--slate-soft)}
   .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+  .contact-media{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}
+  .facade{position:relative;margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+  .facade img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+  .facade figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;font-size:.9rem;background:linear-gradient(transparent,rgba(10,25,45,.8))}
   @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+  @media(max-width:620px){.contact-media{grid-template-columns:1fr}.facade img{aspect-ratio:4/3.2}}
 
   /* CTA final */
   .final{padding:0 0 88px}
@@ -246,6 +267,7 @@
       <a href="#especialidades">Especialidades</a>
       <a href="#obesidade">Tratamento da obesidade</a>
       <a href="#corpo-clinico">Corpo clínico</a>
+      <a href="#estrutura">Estrutura</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-wa js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar uma consulta."><svg><use href="#i-wa"/></svg><span>Agendar consulta</span></a>
@@ -272,7 +294,7 @@
         </div>
       </div>
       <div class="hero-photo reveal">
-        <img src="img/equipe-hero.jpg" alt="Equipe da Clínica Del Penho reunida em frente ao logotipo da clínica" width="1616" height="1080" fetchpriority="high">
+        <img src="equipe-hero.jpg" alt="Equipe da Clínica Del Penho reunida em frente ao logotipo da clínica" width="1616" height="1080" fetchpriority="high">
         <div class="hero-badge">
           <i><svg><use href="#i-heart"/></svg></i>
           <div><b>Cuidado de família</b>Atendimento próximo, de geração em geração.</div>
@@ -323,6 +345,7 @@
           <div class="ico"><svg><use href="#i-leaf"/></svg></div>
           <h3>Nutrição</h3>
           <p>Orientação alimentar individualizada, integrada ao acompanhamento médico de cada paciente.</p>
+          <p class="who">Giovana Titoneli · Nutricionista</p>
         </article>
         <article class="card reveal">
           <div class="ico"><svg><use href="#i-heart"/></svg></div>
@@ -363,17 +386,44 @@
           <h2>Quem cuida de você</h2>
           <p class="lead">Uma equipe que une a experiência de mais de quatro décadas com a atualização constante de uma nova geração de profissionais.</p>
         </div>
-        <img class="reveal" src="img/equipe-recepcao.jpg" alt="Corpo clínico na recepção da Clínica Del Penho" width="1616" height="1080" loading="lazy">
+        <img class="reveal" src="equipe-recepcao.jpg" alt="Corpo clínico na recepção da Clínica Del Penho" width="1616" height="1080" loading="lazy">
       </div>
       <div class="team-grid">
         <div class="member reveal"><div class="avatar">RP</div><b>Dr. Renato Del Penho Pereira</b><span>Coloproctologia e Nutrição</span></div>
-        <div class="member reveal"><div class="avatar">G</div><b>Dra. Giovana De Tonel</b><span>Especialidade</span></div>
+        <div class="member reveal"><div class="avatar">GT</div><b>Giovana Titoneli</b><span>Nutricionista · CRN9 6402</span></div>
         <div class="member reveal"><div class="avatar">T</div><b>Dra. Talita</b><span>Endocrinologia e Nutrologia</span></div>
         <div class="member reveal"><div class="avatar">RF</div><b>Dr. Renato Del Penho Filho</b><span>Clínica Geral</span></div>
         <div class="member reveal"><div class="avatar">ML</div><b>Maria de Lourdes</b><span>Enfermeira</span></div>
       </div>
     </div>
   </section>
+
+  <!-- ESTRUTURA -->
+  <section id="estrutura" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nossa estrutura</span>
+        <h2>Um ambiente pensado para você se sentir bem</h2>
+        <p class="lead">Espaços acolhedores, consultórios reservados e equipamentos para acompanhar o seu tratamento de perto.</p>
+      </div>
+      <div class="gallery reveal">
+        <figure class="big"><img src="recepcao.jpg" alt="Recepção da Clínica Del Penho com poltronas e balcão de atendimento" loading="lazy"><figcaption>Recepção<small>Atendimento acolhedor desde a chegada</small></figcaption></figure>
+        <figure class="tall"><img src="sala-espera.jpg" alt="Sala de espera com mural ilustrado e TV" loading="lazy"><figcaption>Sala de espera</figcaption></figure>
+        <figure class="tall"><img src="consultorio-1.jpg" alt="Consultório médico com mesa, estante de livros e quadro" loading="lazy"><figcaption>Consultório médico</figcaption></figure>
+        <figure class="tall"><img src="bioimpedancia.jpg" alt="Sala de bioimpedância com equipamento InBody" loading="lazy"><figcaption>Sala de bioimpedância<small>Avaliação da composição corporal</small></figcaption></figure>
+        <figure><img src="recepcao-logo.jpg" alt="Poltronas da recepção em frente ao logotipo Del Penho" loading="lazy" style="object-position:50% 45%"><figcaption>Espera confortável</figcaption></figure>
+        <figure class="tall"><img src="consultorio-exame.jpg" alt="Consultório com mesa e maca de exame" loading="lazy"><figcaption>Consultório com maca</figcaption></figure>
+        <figure class="tall"><img src="consultorio-nutricao.jpg" alt="Consultório de nutrição com mesa oval de madeira" loading="lazy"><figcaption>Consultório de nutrição</figcaption></figure>
+        <figure><img src="consultorio-2.jpg" alt="Consultório médico com estante e mesa de madeira" loading="lazy" style="object-position:50% 65%"><figcaption>Consultório médico</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+    <button type="button" aria-label="Fechar">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
 
   <!-- COMO AGENDAR -->
   <section class="steps-sec">
@@ -397,15 +447,21 @@
         <span class="eyebrow">Onde estamos</span>
         <h2>Venha nos visitar</h2>
         <ul class="contact-list">
-          <li><i><svg><use href="#i-pin"/></svg></i><div><small>Endereço</small><p>Rua São Pedro, 192 — Muriaé/MG</p></div></li>
+          <li><i><svg><use href="#i-pin"/></svg></i><div><small>Endereço</small><p>Rua São Pedro, 192 — Prédio do Centro Médico — Muriaé/MG</p></div></li>
           <li><i><svg><use href="#i-phone"/></svg></i><div><small>Telefone</small><a href="tel:+553237214123">(32) 3721-4123</a></div></li>
           <li><i><svg><use href="#i-wa"/></svg></i><div><small>WhatsApp</small><a class="js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar uma consulta.">(32) 98828-4425</a></div></li>
         </ul>
         <a class="btn btn-wa js-wa" href="#" data-msg="Olá! Vim pelo site e gostaria de agendar uma consulta."><svg><use href="#i-wa"/></svg>Agendar sua consulta</a>
       </div>
-      <div class="map reveal">
-        <iframe title="Mapa: Clínica Del Penho, Rua São Pedro, 192, Muriaé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Cl%C3%ADnica%20Del%20Penho%2C%20Rua%20S%C3%A3o%20Pedro%2C%20192%2C%20Muria%C3%A9%20-%20MG&output=embed"></iframe>
+      <div class="contact-media reveal">
+        <figure class="facade">
+          <img src="fachada.jpg" alt="Fachada do prédio Centro Médico, número 192, onde fica a Clínica Del Penho" loading="lazy">
+          <figcaption>Prédio do <b>Centro Médico</b>, nº 192</figcaption>
+        </figure>
+        <div class="map">
+          <iframe title="Mapa: Clínica Del Penho, Rua São Pedro, 192, Muriaé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Cl%C3%ADnica%20Del%20Penho%2C%20Rua%20S%C3%A3o%20Pedro%2C%20192%2C%20Muria%C3%A9%20-%20MG&output=embed"></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -459,6 +515,22 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  // Galeria: ampliar foto ao clicar
+  const lb = document.getElementById("lightbox");
+  document.querySelectorAll(".gallery figure").forEach(fig => {
+    fig.tabIndex = 0;
+    const abrir = () => {
+      const img = fig.querySelector("img");
+      lb.querySelector("img").src = img.src;
+      lb.querySelector("img").alt = img.alt;
+      lb.querySelector("p").textContent = fig.querySelector("figcaption").firstChild.textContent;
+      lb.showModal();
+    };
+    fig.addEventListener("click", abrir);
+    fig.addEventListener("keydown", e => { if (e.key === "Enter") abrir(); });
+  });
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.tagName === "BUTTON") lb.close(); });
 </script>
 </body>
 </html>
